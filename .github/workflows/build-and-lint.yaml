@@ -16,7 +16,7 @@ jobs:
     - name: Checkout repo
       uses: actions/checkout@v7
     - name: Install dependencies
-      uses: ./.github/actions/init/action.yml
+      uses: ./.github/actions/init/action
     - name: Lint
       run: pnpm lint
       shell: bash
