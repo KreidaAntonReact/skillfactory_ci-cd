@@ -13,10 +13,8 @@ jobs:
    name: Lint
    runs-on: ubuntu-latest
    steps:
-    - name: Checkout repo
-      uses: actions/checkout@v7
     - name: Install dependencies
-      uses: ./.github/actions/init/action
+      uses: ./.github/actions/init
     - name: Lint
       run: pnpm lint
       shell: bash
