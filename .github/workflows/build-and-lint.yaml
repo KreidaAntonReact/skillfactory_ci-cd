@@ -10,14 +10,32 @@ on:
 
 jobs:
   lint:
-   name: Lint
-   runs-on: ubuntu-latest
-   steps:
-    - name: Checkout repo
-      uses: actions/checkout@v7
-    - name: Install dependencies
-      uses: ./.github/actions/init
-    - name: Lint
-      run: pnpm lint
-      shell: bash
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+      - name: Install dependencies
+        uses: ./.github/actions/init
+      - name: Lint
+        run: pnpm lint
+        shell: bash
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+      - name: Install dependencies
+        uses: ./.github/actions/init
+      - name: Build
+        run: pnpm build
+        shell: bash
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: artifact project
+          path: ./dist/
+          if-no-files-found: error
 
