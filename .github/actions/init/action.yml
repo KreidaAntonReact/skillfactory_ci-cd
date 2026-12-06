@@ -1,0 +1,25 @@
+name: Install dependencies
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Checkout repo
+      uses: actions/checkout@v7
+
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v6
+      with:
+        version: 11
+        cache: false
+    - name: Setup node
+      uses: actions/setup-node@v7
+      with:
+        node-version: 22
+        cache: 'pnpm'
+    - name: Install dependencies
+      run: pnpm install --frozen-lockfile
+      shell: bash
+
+
+
+

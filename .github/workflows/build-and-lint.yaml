@@ -1,0 +1,21 @@
+name: Build CI
+
+on:
+ push:
+  branches:
+   - main
+ pull_request:
+  branches:
+   - main
+
+jobs:
+  lint:
+   name: Lint
+   runs-on: ubuntu-latest
+   steps:
+    - name: Install dependencies
+      uses: ./.github/actions/init/action.yml
+    - name: Lint
+      run: pnpm lint
+      shell: bash
+
